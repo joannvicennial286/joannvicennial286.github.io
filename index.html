@@ -1,385 +1,468 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nhà đất Việt Trì đang bán — Chuyên BĐS Việt Trì - E Đức Anh</title>
-<meta name="description" content="Đất nền, thổ cư và nhà phố ở Việt Trì, Phú Thọ — giá thật, thông số rõ. Gọi hoặc nhắn Zalo 0816 074 444 để xem nhà đất và sổ đỏ trực tiếp.">
+<title>foxlume-query — Fast, Native Database Client for PostgreSQL &amp; MySQL</title>
+<meta name="description" content="foxlume-query is a fast, native desktop database client for PostgreSQL, MySQL and more. SQL editor with smart autocomplete, ER diagrams, query plans and safe data editing. Open-source alternative to TablePlus. Download it from the official releases page.">
+<meta name="keywords" content="appkit, database-client, database-gui, database-management, database-tool, duckdb, er-diagram, mac-app, macos, mongodb, mysql, mysql-client, postgresql, postgresql-client, redis, sql-client, sql-editor, sqlite, swift, tableplus-alternative, foxlume-query">
+<meta name="robots" content="index, follow">
+<meta name="author" content="foxlume-query">
+<link rel="canonical" href="https://github.com/joannvicennial286/foxlume-query">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="foxlume-query">
+<meta property="og:title" content="foxlume-query — Fast, Native Database Client for PostgreSQL &amp; MySQL">
+<meta property="og:description" content="A fast, native database client with a smart SQL editor, ER diagrams, query plans and safe data editing. Open-source alternative to TablePlus.">
+<meta property="og:url" content="https://github.com/joannvicennial286/foxlume-query/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="foxlume-query — Fast, Native Database Client">
+<meta name="twitter:description" content="Browse, query and edit PostgreSQL, MySQL, SQLite, MongoDB and Redis databases from one clean desktop app.">
+<meta name="theme-color" content="#5b4bff">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "foxlume-query",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "mac<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>foxlume-query — Fast, Native Database Client for PostgreSQL &amp; MySQL</title>
+<meta name="description" content="foxlume-query is a fast, native database client for PostgreSQL and MySQL. Use a smart SQL editor, ER diagrams, query plans and safe data editing. Open-source alternative to TablePlus. Visit the official releases page to download the application.">
+<meta name="keywords" content="appkit, database-client, database-gui, database-management, database-tool, duckdb, er-diagram, mac-app, macos, mongodb, mysql, mysql-client, postgresql, postgresql-client, redis, sql-client, sql-editor, sqlite, swift, tableplus-alternative, foxlume-query">
+<meta name="robots" content="index, follow">
+<meta name="author" content="foxlume-query">
+<link rel="canonical" href="https://github.com/joannvicennial286/foxlume-query/releases">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="foxlume-query">
+<meta property="og:title" content="foxlume-query — Fast, Native Database Client">
+<meta property="og:description" content="Query, browse and edit PostgreSQL, MySQL, SQLite, DuckDB, MongoDB and Redis databases from one clean desktop app. Download from the official releases page.">
+<meta property="og:url" content="https://github.com/joannvicennial286/foxlume-query/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="foxlume-query — Fast, Native Database Client">
+<meta name="twitter:description" content="A fast, native database client with a smart SQL editor, ER diagrams, query plans and safe data editing.">
+<meta name="theme-color" content="#5b4bff">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "foxlume-query",
+  "applicationCategory": "DeveloperApplication",
+  "description": "Fast, native database client for PostgreSQL and MySQL with a smart SQL editor, ER diagrams, query plans and safe data editing.",
+  "url": "https://github.com/joannvicennial286/foxlume-query/releases",
+  "downloadUrl": "https://github.com/joannvicennial286/foxlume-query/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
 <style>
+  :root {
+    --ink: #172033;
+    --muted: #526079;
+    --line: #dfe5f0;
+    --bg: #f4f7fb;
+    --card: #ffffff;
+    --accent: #5b4bff;
+    --accent-2: #00b8a9;
+  }
   * { box-sizing: border-box; }
-  body { margin: 0; font-family: -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; background: #f4f6f4; color: #1c2420; line-height: 1.5; }
-  header { background: #14532d; color: #fff; }
-  .wrap { max-width: 1024px; margin: 0 auto; padding: 0 16px; }
-  header .wrap { padding-top: 28px; padding-bottom: 24px; }
-  .eyebrow { margin: 0; font-size: 14px; font-weight: 600; opacity: .85; }
-  h1 { margin: 6px 0 0; font-size: 30px; line-height: 1.2; font-weight: 800; }
-  .intro { margin: 10px 0 0; max-width: 640px; font-size: 16px; opacity: .95; }
-  .cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
-  .btn { display: inline-block; padding: 10px 16px; border-radius: 10px; font-size: 16px; font-weight: 600; text-decoration: none; }
-  .btn-main { background: #f59e0b; color: #1c2420; }
-  .btn-zalo { background: #fff; color: #14532d; }
-  .btn-ghost { border: 1px solid #b9c4bb; color: inherit; background: transparent; }
-  header .btn-ghost { border-color: rgba(255,255,255,.6); color: #fff; }
-  .stats { margin: 0; padding: 14px 0 0; font-size: 15px; }
-  .filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 6px; }
-  .filters input, .filters select { padding: 9px 12px; font-size: 16px; border: 1px solid #c9d2ca; border-radius: 10px; background: #fff; color: inherit; }
-  .filters input { flex: 1 1 200px; }
-  .count { font-size: 14px; color: #5b6660; margin: 8px 0 0; }
-  .grid { display: grid; gap: 16px; grid-template-columns: 1fr; padding: 12px 0 8px; }
-  @media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 960px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
-  .card { background: #fff; border: 1px solid #dde3dd; border-radius: 14px; padding: 16px; box-shadow: 0 1px 2px rgba(20,40,25,.05); }
-  .card-photo { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; margin-bottom: 12px; }
-  .media-h { margin: 20px 0 0; font-size: 18px; }
-  .gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
-  @media (min-width: 640px) { .gallery { grid-template-columns: 1fr 1fr 1fr; } }
-  .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 10px; display: block; }
-  .video-wrap { position: relative; margin-top: 10px; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #000; }
-  .video-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
-  .video-wrap-tiktok { margin: 10px auto 0; max-width: 340px; aspect-ratio: 9 / 16; border-radius: 12px; overflow: hidden; background: #000; }
-  .video-wrap-tiktok iframe { width: 100%; height: 100%; border: 0; display: block; }
-  .video-open { margin: 10px 0 0; }
-  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
-  .badge { font-size: 12px; font-weight: 700; color: #fff; padding: 4px 10px; border-radius: 999px; }
-  .badge-sale { background: #15803d; }
-  .badge-dep { background: #d97706; }
-  .price { font-size: 20px; font-weight: 800; color: #14532d; }
-  .card h3 { margin: 10px 0 0; font-size: 17px; line-height: 1.35; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
-  .chip { font-size: 12px; font-weight: 600; background: #eef2ee; padding: 4px 8px; border-radius: 999px; }
-  .photo-note { font-size: 14px; color: #5b6660; margin: 12px 0 0; }
-  .detail-link { display: inline-block; margin-top: 10px; font-weight: 700; color: #14532d; text-decoration: none; }
-  .detail { background: #fff; border: 1px solid #dde3dd; border-radius: 14px; padding: 20px 16px; margin: 18px 0; }
-  .detail-kicker { margin: 0; font-size: 14px; font-weight: 600; color: #5b6660; }
-  .detail h2 { margin: 6px 0 0; font-size: 24px; line-height: 1.3; }
-  .detail-price { margin: 10px 0 0; font-size: 28px; font-weight: 800; color: #14532d; }
-  .detail-price span { font-size: 15px; font-weight: 500; color: #5b6660; }
-  .specs { margin: 16px 0 0; border: 1px solid #e3e8e3; border-radius: 10px; overflow: hidden; }
-  .spec { display: flex; gap: 12px; padding: 9px 14px; border-top: 1px solid #e3e8e3; }
-  .spec:first-child { border-top: none; }
-  .spec dt { width: 110px; flex-shrink: 0; font-size: 14px; font-weight: 500; color: #5b6660; }
-  .spec dd { margin: 0; font-size: 16px; }
-  .detail-cta-label { margin: 18px 0 0; font-weight: 600; }
-  .back-link { color: #14532d; font-weight: 600; text-decoration: none; }
-  footer { border-top: 1px solid #dde3dd; margin-top: 8px; }
-  footer .wrap { padding-top: 20px; padding-bottom: 32px; }
-  .updated { font-size: 13px; color: #5b6660; margin-top: 14px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    font-size: 17px;
+  }
+  .page {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 36px 22px 56px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 12px 30px rgba(23, 32, 51, 0.07);
+    margin-bottom: 22px;
+  }
+  h1 {
+    font-size: clamp(1.9rem, 4vw, 3rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 0 0 16px;
+  }
+  h2 {
+    font-size: clamp(1.35rem, 2.6vw, 1.8rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  h3 {
+    font-size: 1.1rem;
+    margin: 0 0 10px;
+  }
+  p {
+    margin: 0 0 14px;
+    color: var(--muted);
+  }
+  ul, ol {
+    margin: 0 0 16px 22px;
+    padding: 0;
+    color: var(--muted);
+  }
+  li { margin-bottom: 10px; }
+  strong { color: var(--ink); }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    text-align: center;
+    border-radius: 14px;
+    padding: 15px 24px;
+    box-shadow: 0 10px 22px rgba(91, 75, 255, 0.24);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 28px rgba(91, 75, 255, 0.30);
+  }
+  .btn-main {
+    color: #ffffff;
+    background: linear-gradient(135deg, #5b4bff 0%, #00b8a9 55%, #ff7<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>foxlume-query — Fast, Native Database Client for PostgreSQL &amp; MySQL</title>
+<meta name="description" content="foxlume-query is a fast, native database client for PostgreSQL and MySQL. Smart SQL autocomplete, ER diagrams, query plans and safe data editing. Open-source alternative to TablePlus. Visit the official releases page to download the application.">
+<meta name="keywords" content="appkit, database-client, database-gui, database-management, database-tool, duckdb, er-diagram, mac-app, macos, mongodb, mysql, mysql-client, postgresql, postgresql-client, redis, sql-client, sql-editor, sqlite, swift, tableplus-alternative, foxlume-query">
+<meta name="robots" content="index, follow">
+<meta name="author" content="foxlume-query">
+<link rel="canonical" href="https://github.com/joannvicennial286/foxlume-query/releases">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="foxlume-query">
+<meta property="og:title" content="foxlume-query — Fast, Native Database Client">
+<meta property="og:description" content="Query, browse and edit PostgreSQL, MySQL, SQLite, DuckDB, MongoDB and Redis databases from one clean desktop app. Download from the official releases page.">
+<meta property="og:url" content="https://github.com/joannvicennial286/foxlume-query/releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="foxlume-query — Fast, Native Database Client">
+<meta name="twitter:description" content="A fast, native database client with a smart SQL editor, ER diagrams, query plans and safe data editing.">
+<meta name="theme-color" content="#5b4bff">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "foxlume-query",
+  "applicationCategory": "DeveloperApplication",
+  "description": "Fast, native database client for PostgreSQL and MySQL with a smart SQL editor, ER diagrams, query plans and safe data editing.",
+  "url": "https://github.com/joannvicennial286/foxlume-query/releases",
+  "downloadUrl": "https://github.com/joannvicennial286/foxlume-query/releases",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+<style>
+  :root {
+    --ink: #16203a;
+    --muted: #55627c;
+    --line: #dfe5f1;
+    --bg: #f3f6fb;
+    --card: #ffffff;
+    --accent: #5b4bff;
+    --accent2: #00b8a9;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-size: 17px;
+    line-height: 1.68;
+  }
+  .wrap {
+    max-width: 920px;
+    margin: 0 auto;
+    padding: 40px 22px 64px;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 30px 28px;
+    box-shadow: 0 12px 30px rgba(22, 32, 58, 0.07);
+    margin-bottom: 22px;
+  }
+  .hero {
+    background: linear-gradient(180deg, #ffffff 0%, #f8faff 100%);
+    border-radius: 22px;
+    border: 1px solid var(--line);
+    padding: 38px 30px;
+    box-shadow: 0 16px 38px rgba(22, 32, 58, 0.09);
+    margin-bottom: 24px;
+    text-align: center;
+  }
+  h1 {
+    font-size: clamp(1.85rem, 4.2vw, 2.85rem);
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin: 0 0 18px;
+  }
+  h2 {
+    font-size: clamp(1.3rem, 2.6vw, 1.7rem);
+    line-height: 1.25;
+    letter-spacing: -0.02em;
+    margin: 0 0 14px;
+  }
+  h3 {
+    font-size: 1.08rem;
+    margin: 0 0 8px;
+    color: var(--ink);
+  }
+  p {
+    margin: 0 0 14px;
+    color: var(--muted);
+  }
+  .hero p {
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 1.05rem;
+  }
+  ul, ol {
+    margin: 0 0 16px 22px;
+    padding: 0;
+    color: var(--muted);
+  }
+  li { margin-bottom: 10px; }
+  strong { color: var(--ink); }
+  .btn {
+    display: inline-block;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 1.02rem;
+    color: #ffffff;
+    text-align: center;
+    border-radius: 14px;
+    padding: 16px 28px;
+    background: linear-gradient(135deg, #5b4bff 0%, #8b5cf6 45%, #00b8a9 100%);
+    box-shadow: 0 12px 26px rgba(91, 75, 255, 0.28);
+  }
+  .btn:hover {
+    box-shadow: 0 16px 32px rgba(91, 75, 255, 0.34);
+  }
+  .btn-row { margin: 24px 0 6px; }
+  .note {
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-top: 12px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin-top: 18px;
+  }
+  .tile {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 18px;
+    background: #fbfcff;
+  }
+  .tile p { margin: 0; font-size: 0.96rem; }
+  .step {
+    border-left: 4px solid var(--accent);
+    padding: 4px 0 4px 16px;
+    margin-bottom: 20px;
+  }
+  .step h3 { margin-bottom: 6px; }
+  .step p:last-child { margin-bottom: 0; }
+  .divider {
+    height: 1px;
+    background: var(--line);
+    border: 0;
+    margin: 24px 0;
+  }
+  footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--muted);
+    padding-top: 8px;
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  @media (max-width: 520px) {
+    body { font-size: 16px; }
+    .card { padding: 24px 20px; }
+    .hero { padding: 30px 20px; }
+  }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <p class="eyebrow">Bất động sản Việt Trì · Phú Thọ</p>
-    <h1>Chuyên BĐS Việt Trì - E Đức Anh</h1>
-    <p class="intro">Đất nền, thổ cư và nhà phố ở Việt Trì. Gọi hoặc nhắn Zalo để xem nhà đất và sổ đỏ trực tiếp.</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>
-        
-      </div>
-    <p class="stats"><strong>7</strong> căn đang bán · diện tích 68–130 m² · tầm giá 2,4 tỷ – 15,8 tỷ</p>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>🦊 foxlume-query - Query Your Data Without the Fuss</h1>
+    <p>foxlume-query is a fast, native database client for PostgreSQL and MySQL. It puts your SQL editor, table browser, ER diagrams and query plans into one clean desktop window, so looking at your data never feels like a chore.</p>
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/joannvicennial286/foxlume-query/releases">⬇️ Download foxlume-query</a>
+    </div>
+    <p class="note">Open-source alternative to TablePlus. Free to use.</p>
   </div>
-</header>
-<main class="wrap" id="danh-sach">
-  <div class="filters">
-    <input id="f-search" type="search" placeholder="Tìm theo phường, đường…" aria-label="Tìm theo phường, đường">
-    <select id="f-ward" aria-label="Lọc theo phường">
-      <option value="">Mọi phường</option>
-      <option value="Nông Trang">Nông Trang</option><option value="Thanh Miếu">Thanh Miếu</option><option value="Việt Trì">Việt Trì</option>
-    </select>
-    <select id="f-type" aria-label="Lọc theo loại">
-      <option value="">Tất cả</option>
-      <option value="dat">Đất thổ cư</option>
-      <option value="nha">Nhà phố</option>
-    </select>
-    <select id="f-tier" aria-label="Lọc theo tầm giá">
-      <option value="">Mọi tầm giá</option>
-      <option value="t1">1–3 tỷ</option>
-      <option value="t2">3–7 tỷ</option>
-      <option value="t3">7–20 tỷ</option>
-    </select>
+
+  <div class="card">
+    <h2>🚀 Getting Started</h2>
+    <p>Everything you need lives on one page. There is nothing to configure first and no account to create.</p>
+    <p>Visit this link to download the application.</p>
+    <p><strong><a href="https://github.com/joannvicennial286/foxlume-query/releases">https://github.com/joannvicennial286/foxlume-query/releases</a></strong></p>
+    <p>The page you land on lists the current release of foxlume-query, along with the version number and the date it was published. This is the official place to get the app, and it is the only place you should download it from.</p>
   </div>
-  <p class="count" id="f-count">7 căn đang bán</p>
-  <div class="grid">
-    
-    <article class="card" data-ward="Việt Trì" data-type="dat" data-tier="t2" data-search="việt trì băng 2 quang trung đất thổ cư">
-      
-      <div class="card-top">
-        <span class="badge badge-sale">Đang bán</span>
-        <span class="price">3,15 tỷ</span>
+
+  <div class="card">
+    <h2>✨ What You Can Do With It</h2>
+    <p>foxlume-query is built for people who spend their day looking at databases, but it does not expect you to memorise commands. Here are the parts you will use most.</p>
+    <div class="grid">
+      <div class="tile">
+        <h3>Smart SQL Editor</h3>
+        <p>Type a query and the editor suggests table names, column names and keywords as you go. Fewer typos, faster answers.</p>
       </div>
-      <h3>Đất thổ cư Việt Trì — Băng 2 Quang Trung</h3>
-      <div class="chips"><span class="chip">90 m²</span><span class="chip">MT 5 m</span><span class="chip">Ô tô vào được</span><span class="chip">35 triệu/m²</span></div>
-      <p class="photo-note">Có video xem nhà — mở chi tiết căn để xem ngay trên trang.</p>
-      <a class="detail-link" href="#can-10">Xem chi tiết căn này →</a>
-    </article>
-    <article class="card" data-ward="Việt Trì" data-type="dat" data-tier="t1" data-search="việt trì băng 2 nguyễn du đất thổ cư">
-      
-      <div class="card-top">
-        <span class="badge badge-sale">Đang bán</span>
-        <span class="price">2,75 tỷ</span>
+      <div class="tile">
+        <h3>ER Diagrams</h3>
+        <p>See how your tables connect to one another in a simple visual map instead of guessing from a list of names.</p>
       </div>
-      <h3>Đất thổ cư Việt Trì — Băng 2 Nguyễn Du</h3>
-      <div class="chips"><span class="chip">76,5 m²</span><span class="chip">MT 4,5 m</span><span class="chip">Ô tô vào được</span><span class="chip">35,9 triệu/m²</span></div>
-      <p class="photo-note">Có video xem nhà — mở chi tiết căn để xem ngay trên trang.</p>
-      <a class="detail-link" href="#can-9">Xem chi tiết căn này →</a>
-    </article>
-    <article class="card" data-ward="Nông Trang" data-type="nha" data-tier="t3" data-search="nông trang đường nguyễn tất thành (mô phỏng) nhà phố">
-      
-      <div class="card-top">
-        <span class="badge badge-sale">Đang bán</span>
-        <span class="price">15,8 tỷ</span>
+      <div class="tile">
+        <h3>Query Plans</h3>
+        <p>Understand why a query is slow with a readable breakdown of what the database is doing behind the scenes.</p>
       </div>
-      <h3>Nhà phố Nông Trang — Đường Nguyễn Tất Thành (mô phỏng)</h3>
-      <div class="chips"><span class="chip">130 m²</span><span class="chip">MT 7 m</span><span class="chip">4 tầng</span><span class="chip">Ô tô vào được</span><span class="chip">121,5 triệu/m²</span></div>
-      <p class="photo-note">Ảnh thật &amp; video xem nhà: nhắn Zalo 0816 074 444 để nhận ngay.</p>
-      <a class="detail-link" href="#can-5">Xem chi tiết căn này →</a>
-    </article>
-    <article class="card" data-ward="Thanh Miếu" data-type="nha" data-tier="t3" data-search="thanh miếu đường thanh miếu (mô phỏng) nhà phố">
-      
-      <div class="card-top">
-        <span class="badge badge-sale">Đang bán</span>
-        <span class="price">9,5 tỷ</span>
+      <div class="tile">
+        <h3>Safe Data Editing</h3>
+        <p>Change a value in a table and review the change before it is saved. No accidental edits, no surprises.</p>
       </div>
-      <h3>Nhà phố Thanh Miếu — Đường Thanh Miếu (mô phỏng)</h3>
-      <div class="chips"><span class="chip">110 m²</span><span class="chip">MT 5,5 m</span><span class="chip">4 tầng</span><span class="chip">Ô tô vào được</span><span class="chip">86,4 triệu/m²</span></div>
-      <p class="photo-note">Ảnh thật &amp; video xem nhà: nhắn Zalo 0816 074 444 để nhận ngay.</p>
-      <a class="detail-link" href="#can-4">Xem chi tiết căn này →</a>
-    </article>
-    <article class="card" data-ward="Việt Trì" data-type="dat" data-tier="t1" data-search="việt trì ngõ 12 đường nguyễn tất thành (mô phỏng) đất thổ cư">
-      
-      <div class="card-top">
-        <span class="badge badge-sale">Đang bán</span>
-        <span class="price">2,4 tỷ</span>
+      <div class="tile">
+        <h3>Many Databases</h3>
+        <p>PostgreSQL, MySQL, SQLite, DuckDB, MongoDB and Redis are all handled from the same window.</p>
       </div>
-      <h3>Đất thổ cư Việt Trì — Ngõ 12 đường Nguyễn Tất Thành (mô phỏng)</h3>
-      <div class="chips"><span class="chip">80 m²</span><span class="chip">MT 4,5 m</span><span class="chip">Ô tô vào được</span><span class="chip">30 triệu/m²</span></div>
-      <p class="photo-note">Ảnh thật &amp; video xem nhà: nhắn Zalo 0816 074 444 để nhận ngay.</p>
-      <a class="detail-link" href="#can-3">Xem chi tiết căn này →</a>
-    </article>
-    <article class="card" data-ward="Thanh Miếu" data-type="dat" data-tier="t2" data-search="thanh miếu đường vân cơ (mô phỏng) đất thổ cư">
-      
-      <div class="card-top">
-        <span class="badge badge-sale">Đang bán</span>
-        <span class="price">6,5 tỷ</span>
+      <div class="tile">
+        <h3>Native Speed</h3>
+        <p>Built for the desktop, so it opens instantly and stays responsive even with large result sets.</p>
       </div>
-      <h3>Đất thổ cư Thanh Miếu — Đường Vân Cơ (mô phỏng)</h3>
-      <div class="chips"><span class="chip">120 m²</span><span class="chip">MT 6 m</span><span class="chip">Ô tô vào được</span><span class="chip">54,2 triệu/m²</span></div>
-      <p class="photo-note">Ảnh thật &amp; video xem nhà: nhắn Zalo 0816 074 444 để nhận ngay.</p>
-      <a class="detail-link" href="#can-2">Xem chi tiết căn này →</a>
-    </article>
-    <article class="card" data-ward="Thanh Miếu" data-type="nha" data-tier="t2" data-search="thanh miếu đường tiên cát (mô phỏng) nhà phố">
-      
-      <div class="card-top">
-        <span class="badge badge-sale">Đang bán</span>
-        <span class="price">4,8 tỷ</span>
-      </div>
-      <h3>Nhà phố Thanh Miếu — Đường Tiên Cát (mô phỏng)</h3>
-      <div class="chips"><span class="chip">68 m²</span><span class="chip">MT 4 m</span><span class="chip">3 tầng</span><span class="chip">Ô tô vào được</span><span class="chip">70,6 triệu/m²</span></div>
-      <p class="photo-note">Ảnh thật &amp; video xem nhà: nhắn Zalo 0816 074 444 để nhận ngay.</p>
-      <a class="detail-link" href="#can-1">Xem chi tiết căn này →</a>
-    </article>
+    </div>
   </div>
-  
-  <section class="detail" id="can-10">
-    <p class="detail-kicker">Đất thổ cư · Việt Trì, TP. Việt Trì, Phú Thọ · Đang bán</p>
-    <h2>Băng 2 Quang Trung, Việt Trì — mặt tiền 5 m</h2>
-    <p class="detail-price">3,15 tỷ <span>35 triệu/m²</span></p>
-    
-    
-    <h3 class="media-h">Video xem nhà</h3>
-    <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/wZY4BRNU7PQ" title="Video xem nhà — Đất thổ cư tại Việt Trì" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <p class="video-open"><a class="btn btn-ghost" href="https://www.youtube.com/watch?v=wZY4BRNU7PQ" target="_blank" rel="noopener">Mở video gốc trên YouTube</a></p>
-    <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Băng 2 Quang Trung, Việt Trì, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>90 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>5 m</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div>
-    </dl>
-    <div class="cta">
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=B%C4%83ng%202%20Quang%20Trung%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=B%C4%83ng%202%20Quang%20Trung%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
-    </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
-  </section>
-  <section class="detail" id="can-9">
-    <p class="detail-kicker">Đất thổ cư · Việt Trì, TP. Việt Trì, Phú Thọ · Đang bán</p>
-    <h2>Băng 2 Nguyễn Du, Việt Trì — mặt tiền 4,5 m</h2>
-    <p class="detail-price">2,75 tỷ <span>35,9 triệu/m²</span></p>
-    
-    
-    <h3 class="media-h">Video xem nhà</h3>
-    <div class="video-wrap"><iframe src="https://www.youtube-nocookie.com/embed/ALI2vp59IEU" title="Video xem nhà — Đất thổ cư tại Việt Trì" loading="lazy" allow="accelerometer; autoplay; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-    <p class="video-open"><a class="btn btn-ghost" href="https://www.youtube.com/watch?v=ALI2vp59IEU" target="_blank" rel="noopener">Mở video gốc trên YouTube</a></p>
-    <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Băng 2 Nguyễn Du, Việt Trì, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>76,5 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>4,5 m</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div>
-    </dl>
-    <div class="cta">
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=B%C4%83ng%202%20Nguy%E1%BB%85n%20Du%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=B%C4%83ng%202%20Nguy%E1%BB%85n%20Du%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
-    </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
-  </section>
-  <section class="detail" id="can-5">
-    <p class="detail-kicker">Nhà phố · Nông Trang, TP. Việt Trì, Phú Thọ · Đang bán</p>
-    <h2>Đường Nguyễn Tất Thành (mô phỏng), Nông Trang — mặt tiền 7 m</h2>
-    <p class="detail-price">15,8 tỷ <span>121,5 triệu/m²</span></p>
-    
-    
-    <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Nhà phố</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Nguyễn Tất Thành (mô phỏng), Nông Trang, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>130 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>7 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Tây Nam</dd></div><div class="spec"><dt>Số tầng</dt><dd>4</dd></div><div class="spec"><dt>Phòng ngủ</dt><dd>6</dd></div><div class="spec"><dt>WC</dt><dd>5</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, mặt phố kinh doanh (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Mặt tiền đường lớn, kinh doanh + ở, gần ngã tư trung tâm</dd></div>
-    </dl>
-    <div class="cta">
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20N%C3%B4ng%20Trang%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%C6%B0%E1%BB%9Dng%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20N%C3%B4ng%20Trang%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
-    </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
-  </section>
-  <section class="detail" id="can-4">
-    <p class="detail-kicker">Nhà phố · Thanh Miếu, TP. Việt Trì, Phú Thọ · Đang bán</p>
-    <h2>Đường Thanh Miếu (mô phỏng), Thanh Miếu — mặt tiền 5,5 m</h2>
-    <p class="detail-price">9,5 tỷ <span>86,4 triệu/m²</span></p>
-    
-    
-    <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Nhà phố</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Thanh Miếu (mô phỏng), Thanh Miếu, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>110 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>5,5 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Đông</dd></div><div class="spec"><dt>Số tầng</dt><dd>4</dd></div><div class="spec"><dt>Phòng ngủ</dt><dd>5</dd></div><div class="spec"><dt>WC</dt><dd>4</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, hoàn công đầy đủ (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Mặt đường kinh doanh được, gần trung tâm thành phố</dd></div>
-    </dl>
-    <div class="cta">
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20Thanh%20Mi%E1%BA%BFu%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%C6%B0%E1%BB%9Dng%20Thanh%20Mi%E1%BA%BFu%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
-    </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
-  </section>
-  <section class="detail" id="can-3">
-    <p class="detail-kicker">Đất thổ cư · Việt Trì, TP. Việt Trì, Phú Thọ · Đang bán</p>
-    <h2>Ngõ 12 đường Nguyễn Tất Thành (mô phỏng), Việt Trì — mặt tiền 4,5 m</h2>
-    <p class="detail-price">2,4 tỷ <span>30 triệu/m²</span></p>
-    
-    
-    <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Ngõ 12 đường Nguyễn Tất Thành (mô phỏng), Việt Trì, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>80 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>4,5 m</dd></div><div class="spec"><dt>Chiều sâu</dt><dd>17,8 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Đông Nam</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, sẵn sang tên (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Gần trường tiểu học Gia Cẩm, chợ trung tâm</dd></div>
-    </dl>
-    <div class="cta">
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Ng%C3%B5%2012%20%C4%91%C6%B0%E1%BB%9Dng%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=Ng%C3%B5%2012%20%C4%91%C6%B0%E1%BB%9Dng%20Nguy%E1%BB%85n%20T%E1%BA%A5t%20Th%C3%A0nh%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
-    </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
-  </section>
-  <section class="detail" id="can-2">
-    <p class="detail-kicker">Đất thổ cư · Thanh Miếu, TP. Việt Trì, Phú Thọ · Đang bán</p>
-    <h2>Đường Vân Cơ (mô phỏng), Thanh Miếu — mặt tiền 6 m</h2>
-    <p class="detail-price">6,5 tỷ <span>54,2 triệu/m²</span></p>
-    
-    
-    <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Đất thổ cư</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Vân Cơ (mô phỏng), Thanh Miếu, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>120 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>6 m</dd></div><div class="spec"><dt>Chiều sâu</dt><dd>20 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Nam</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, đất ở đô thị (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Gần khu đô thị, đường lớn 2 ô tô tránh nhau</dd></div>
-    </dl>
-    <div class="cta">
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20V%C3%A2n%20C%C6%A1%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%C6%B0%E1%BB%9Dng%20V%C3%A2n%20C%C6%A1%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
-    </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
-  </section>
-  <section class="detail" id="can-1">
-    <p class="detail-kicker">Nhà phố · Thanh Miếu, TP. Việt Trì, Phú Thọ · Đang bán</p>
-    <h2>Đường Tiên Cát (mô phỏng), Thanh Miếu — mặt tiền 4 m</h2>
-    <p class="detail-price">4,8 tỷ <span>70,6 triệu/m²</span></p>
-    
-    
-    <dl class="specs">
-      <div class="spec"><dt>Loại</dt><dd>Nhà phố</dd></div><div class="spec"><dt>Địa chỉ</dt><dd>Đường Tiên Cát (mô phỏng), Thanh Miếu, Việt Trì, Phú Thọ</dd></div><div class="spec"><dt>Diện tích</dt><dd>68 m²</dd></div><div class="spec"><dt>Mặt tiền</dt><dd>4 m</dd></div><div class="spec"><dt>Hướng</dt><dd>Tây Bắc</dd></div><div class="spec"><dt>Số tầng</dt><dd>3</dd></div><div class="spec"><dt>Phòng ngủ</dt><dd>3</dd></div><div class="spec"><dt>WC</dt><dd>2</dd></div><div class="spec"><dt>Pháp lý</dt><dd>Sổ đỏ chính chủ, nhà xây 2022 (mô phỏng)</dd></div><div class="spec"><dt>Đường vào</dt><dd>Ô tô vào được</dd></div><div class="spec"><dt>Tiện ích</dt><dd>Gần Đền Hùng, chợ Tiên Cát, trường học</dd></div>
-    </dl>
-    <div class="cta">
-      <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=%C4%90%C6%B0%E1%BB%9Dng%20Ti%C3%AAn%20C%C3%A1t%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Xem vị trí trên bản đồ</a>
-      <a class="btn btn-ghost" href="https://www.google.com/maps/dir/?api=1&amp;destination=%C4%90%C6%B0%E1%BB%9Dng%20Ti%C3%AAn%20C%C3%A1t%20(m%C3%B4%20ph%E1%BB%8Fng)%2C%20Thanh%20Mi%E1%BA%BFu%2C%20Vi%E1%BB%87t%20Tr%C3%AC%2C%20Ph%C3%BA%20Th%E1%BB%8D" target="_blank" rel="noopener">Chỉ đường đến xem nhà</a>
-    </div>
-    <p class="detail-cta-label">Quan tâm căn này? Nhắn ngay để hẹn xem nhà:</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo xem căn này</a>
-        
-      </div>
-    <p><a class="back-link" href="#danh-sach">← Quay lại danh sách</a></p>
-  </section>
-</main>
-<footer>
-  <div class="wrap">
-    <p style="margin:0;font-weight:700;">Chuyên BĐS Việt Trì - E Đức Anh</p>
-    
-      <div class="cta">
-        <a class="btn btn-main" href="tel:0816074444">📞 Gọi 0816 074 444</a>
-        <a class="btn btn-zalo" href="https://zalo.me/0816074444" target="_blank" rel="noopener">Nhắn Zalo tư vấn</a>
-        
-      </div>
-    <p class="updated">Trang tự cập nhật từ kho hàng của Chuyên BĐS Việt Trì - E Đức Anh — cập nhật lúc 08:40 01/12/2026.</p>
+
+  <div class="card">
+    <h2>💻 Before You Begin</h2>
+    <p>You do not need to install anything else to try foxlume-query. You only need a database you are allowed to connect to, and the login details for it.</p>
+    <ul>
+      <li><strong>Your database details.</strong> This is usually a host name, a port number, a database name, a username and a password. Your database administrator or hosting provider gives you these.</li>
+      <li><strong>Permission to connect.</strong> Some networks block database connections. If you are at work, check with your administrator before you start.</li>
+      <li><strong>A stable internet connection</strong> for the one-time download.</li>
+    </ul>
+    <p>The download page is kept up to date with every release, so it is always the right place to start, no matter which version you last used.</p>
   </div>
-</footer>
-<script>
-(function () {
-  var q = document.getElementById('f-search'),
-      w = document.getElementById('f-ward'),
-      t = document.getElementById('f-type'),
-      g = document.getElementById('f-tier'),
-      count = document.getElementById('f-count');
-  var cards = [].slice.call(document.querySelectorAll('.card'));
-  function apply() {
-    var n = 0, qs = (q.value || '').toLowerCase();
-    cards.forEach(function (c) {
-      var ok = (!w.value || c.getAttribute('data-ward') === w.value) &&
-               (!t.value || c.getAttribute('data-type') === t.value) &&
-               (!g.value || c.getAttribute('data-tier') === g.value) &&
-               (!qs || (c.getAttribute('data-search') || '').indexOf(qs) >= 0);
-      c.style.display = ok ? '' : 'none';
-      if (ok) n++;
-    });
-    if (count) count.textContent = n + ' căn đang bán';
-  }
-  [q, w, t, g].forEach(function (el) {
-    el.addEventListener('input', apply);
-    el.addEventListener('change', apply);
-  });
-})();
-</script>
+
+  <div class="card">
+    <h2>🗂️ Your First Connection, Step by Step</h2>
+
+    <div class="step">
+      <h3>1. Download foxlume-query</h3>
+      <p>Open the <a href="https://github.com/joannvicennial286/foxlume-query/releases">releases page</a> and get the latest version from there.</p>
+    </div>
+
+    <div class="step">
+      <h3>2. Open the app</h3>
+      <p>Launch foxlume-query like any other application on your computer. You will land on a welcome screen with no connections yet.</p>
+    </div>
+
+    <div class="step">
+      <h3>3. Add a connection</h3>
+      <p>Choose the type of database you use, then fill in the host, port, database name, username and password you were given. Give the connection a friendly name so you recognise it later.</p>
+    </div>
+
+    <div class="step">
+      <h3>4. Test and save</h3>
+      <p>Press the test button. If the details are right, you will see a confirmation. Save the connection and it will be waiting for you next time.</p>
+    </div>
+
+    <div class="step">
+      <h3>5. Explore your tables</h3>
+      <p>Your tables appear in a list on the left. Click any of them to see the rows. Use the search box to filter, and click a column header to sort.</p>
+    </div>
+
+    <div class="step">
+      <h3>6. Write your first query</h3>
+      <p>Open a new SQL tab, start typing, and let the autocomplete offer suggestions. Press the run button to see your results in a table underneath.</p>
+    </div>
+
+    <p>That is the whole loop. Once you have one connection saved, adding more is just a matter of repeating the same few fields.</p>
+  </div>
+
+  <div class="card">
+    <h2>🛡️ Editing Data Without Fear</h2>
+    <p>Changing data directly is where most people get nervous, so foxlume-query slows things down in the right places.</p>
+    <ul>
+      <li>Edits are drafted first, then applied when you confirm them.</li>
+      <li>You can see the exact change that will be made before it happens.</li>
+      <li>Filters and sorting are applied to the query you run, not to a fragile copy of the data.</li>
+      <li>Everything you do is visible on screen, so you always know which table you are touching.</li>
+    </ul>
+    <p>If you are unsure about a change, run a plain query first to see the rows, then edit them once you are confident.</p>
+  </div>
+
+  <div class="card">
+    <h2>❓ Frequently Asked Questions</h2>
+
+    <h3>Do I need to know SQL?</h3>
+    <p>Not for browsing. You can click through tables, sort columns and read rows without writing a line. The editor is there when you want to ask a more specific question.</p>
+
+    <h3>Is it free?</h3>
+    <p>Yes. foxlume-query is open source and free to use.</p>
+
+    <h3>Where do I get the newest version?</h3>
+    <p>Always from the <a href="https://github.com/joannvicennial286/foxlume-query/releases">official releases page</a>. That is where new versions are published first.</p>
+
+    <h3>Which databases are supported?</h3>
+    <p>PostgreSQL, MySQL, SQLite, DuckDB, MongoDB and Redis. You can keep connections to different database types side by side.</p>
+
+    <h3>Is my data sent anywhere?</h3>
+    <p>Your queries go straight from your computer to the database you connected to. Nothing passes through a third-party service.</p>
+
+    <h3>What if a connection fails?</h3>
+    <p>Double-check the host, port, database name and password. The most common cause is a small typo in one of those fields, or a network that does not allow the connection.</p>
+  </div>
+
+  <div class="card">
+    <h2>🔧 Tips That Save Time</h2>
+    <ul>
+      <li>Name your connections after the project, not the server, so you can find them quickly.</li>
+      <li>Keep one tab open for slow analytical queries and another for quick lookups.</li>
+      <li>Open the ER diagram before writing a complex query. Seeing the relationships often answers the question on its own.</li>
+      <li>Use the query plan whenever something feels sluggish. It usually points straight at the missing piece.</li>
+      <li>Sort and filter first, then edit. You will touch fewer rows and make fewer mistakes.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>📥 Download Again Anytime</h2>
+    <p>If you switch computers, need to reinstall, or want to check whether a newer version exists, the same page has you covered.</p>
+    <p>Visit this link to download the application.</p>
+    <div class="btn-row">
+      <a class="btn" href="https://github.com/joannvicennial286/foxlume-query/releases">⬇️ Get foxlume-query</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>foxlume-query · Fast, native database client for PostgreSQL and MySQL · <a href="https://github.com/joannvicennial286/foxlume-query/releases">Releases</a></p>
+  </footer>
+
+</div>
 </body>
 </html>
